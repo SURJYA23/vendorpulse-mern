@@ -2,6 +2,18 @@
 
 VendorPulse is a hyperlocal MERN marketplace for customers to discover nearby shops and place orders, and for vendors to manage shops, live inventory, and order fulfillment.
 
+## Live Demo
+
+- **Frontend (Vercel):** https://vendorpulse-mern.vercel.app
+- **Backend API (Render):** https://vendorpulse-mern.onrender.com/api
+- **Health Check:** https://vendorpulse-mern.onrender.com/api/health
+
+> *Note: Render's free tier sleeps after inactivity, so the very first API request may take ~30–50 seconds to wake up.*
+
+**Demo Accounts:**
+- **Customer:** `customer@vendorpulse.local` / `customer123`
+- **Vendor:** `vendor@vendorpulse.local` / `vendor123`
+
 ## Vision & Why I Built This
 
 Local neighborhood shops (kiranas, bakeries, pharmacies, and produce vendors) are the backbone of everyday commerce, yet they are increasingly squeezed by large quick-commerce apps and dark-store networks.
