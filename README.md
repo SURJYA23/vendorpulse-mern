@@ -4,11 +4,9 @@ VendorPulse is a hyperlocal MERN marketplace for customers to discover nearby sh
 
 ## Live Demo
 
-- **Frontend (Vercel):** https://vendorpulse-mern.vercel.app
-- **Backend API (Render):** https://vendorpulse-mern.onrender.com/api
-- **Health Check:** https://vendorpulse-mern.onrender.com/api/health
+- **Live App:** https://vendorpulse-mern.vercel.app
 
-> *Note: Render's free tier sleeps after inactivity, so the very first API request may take ~30–50 seconds to wake up.*
+> *Note: The first request may take ~30–50 seconds while the server wakes up.*
 
 **Demo Accounts:**
 - **Customer:** `customer@vendorpulse.local` / `customer123`
