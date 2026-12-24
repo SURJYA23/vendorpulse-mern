@@ -24,19 +24,20 @@ export function AuthProvider({ children }) {
     setUser(nextUser);
   };
 
-  const login = async (email, password) => {
-    const { data } = await api.post('/auth/login', { email, password });
+  const login = async (email, password, role) => {
+    const payload = role ? { email, password, role } : { email, password };
+    const { data } = await api.post('/auth/login', payload);
     persistAuth(data.token, data.user);
     return data.user;
   };
 
-  const register = async ({ name, email, password, role }) => {
-    const { data } = await api.post('/auth/register', {
-      name,
-      email,
-      password,
-      role,
-    });
+  const register = async ({ name, email, password, role, inviteCode }) => {
+    const endpoint = role === 'vendor' ? '/auth/register-vendor' : '/auth/register';
+    const payload =
+      role === 'vendor'
+        ? { name, email, password, inviteCode }
+        : { name, email, password };
+    const { data } = await api.post(endpoint, payload);
     persistAuth(data.token, data.user);
     return data.user;
   };

@@ -12,18 +12,32 @@ const orderRoutes = require('./routes/orderRoutes');
 
 const app = express();
 
-// Allow requests from the configured React client origin
+// Build allowed CORS origins from comma-separated CLIENT_URL plus local Vite dev origin
+const normalizeOrigin = (url) => url.trim().replace(/\/+$/, '');
+const configuredOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map(normalizeOrigin)
+  .filter(Boolean);
+const allowedOrigins = new Set([...configuredOrigins, 'http://localhost:5173']);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: (origin, callback) => {
+      // Allow non-browser requests (health checks, curl, server-to-server)
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.has(normalizeOrigin(origin))) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS origin not allowed: ${origin}`));
+    },
     credentials: true,
   })
 );
 app.use(express.json());
 
-// Health check
+// Health check for Render and uptime monitors
 app.get('/api/health', (req, res) => {
-  res.status(200).json({ status: 'ok' });
+  res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
 // Feature API routes

@@ -3,45 +3,22 @@ import {
   Banknote,
   CheckCircle2,
   Clock,
-  Package,
   ShieldCheck,
   XCircle,
 } from 'lucide-react';
-
-const ORDER_STATUS_CONFIG = {
-  pending: {
-    label: 'Pending',
-    className: 'bg-amber-50 text-amber-700 ring-amber-200/80',
-    icon: Clock,
-  },
-  accepted: {
-    label: 'In Progress',
-    className: 'bg-sky-50 text-sky-700 ring-sky-200/80',
-    icon: Package,
-  },
-  completed: {
-    label: 'Delivered',
-    className: 'bg-emerald-50 text-emerald-700 ring-emerald-200/80',
-    icon: CheckCircle2,
-  },
-  cancelled: {
-    label: 'Cancelled',
-    className: 'bg-rose-50 text-rose-700 ring-rose-200/80',
-    icon: XCircle,
-  },
-};
+import { ORDER_STATUS_CONFIG } from '../utils/orderStatus';
 
 export function OrderStatusBadge({ status }) {
   const cfg = ORDER_STATUS_CONFIG[status] || {
-    label: status,
-    className: 'bg-slate-100 text-slate-700 ring-slate-200',
+    label: status?.replace(/_/g, ' ') || 'Unknown',
+    badgeClass: 'bg-slate-100 text-slate-700 ring-slate-200',
     icon: Clock,
   };
   const Icon = cfg.icon;
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${cfg.className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${cfg.badgeClass}`}
     >
       <Icon className="h-3.5 w-3.5" />
       {cfg.label}

@@ -22,6 +22,28 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
+// Clear expired/invalid auth on 401 from protected endpoints and redirect to /login
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error?.response?.status;
+    const requestUrl = error?.config?.url || '';
+    const isAuthAttempt =
+      requestUrl.includes('/auth/login') ||
+      requestUrl.includes('/auth/register');
+
+    if (status === 401 && !isAuthAttempt) {
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+      localStorage.removeItem(USER_STORAGE_KEY);
+      if (window.location.pathname !== '/login') {
+        window.location.assign('/login');
+      }
+    }
+
+    return Promise.reject(error);
+  }
+);
+
 /**
  * Extracts a readable message from Axios/backend error responses.
  */

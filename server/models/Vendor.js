@@ -49,5 +49,7 @@ const vendorSchema = new mongoose.Schema(
 );
 
 vendorSchema.index({ location: '2dsphere' });
+vendorSchema.index({ ownerId: 1 });
+vendorSchema.index({ category: 1 });
 
 module.exports = mongoose.model('Vendor', vendorSchema);

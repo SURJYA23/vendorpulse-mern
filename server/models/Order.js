@@ -26,6 +26,15 @@ const orderItemSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const ORDER_STATUSES = [
+  'order_received',
+  'packing',
+  'ready_for_pickup',
+  'out_for_delivery',
+  'delivered',
+  'cancelled',
+];
+
 const orderSchema = new mongoose.Schema(
   {
     customerId: {
@@ -47,13 +56,41 @@ const orderSchema = new mongoose.Schema(
       required: true,
       min: 0,
     },
+    paymentMethod: {
+      type: String,
+      enum: ['UPI', 'Card', 'COD'],
+      default: 'UPI',
+    },
+    deliveryAddress: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    fulfillmentStep: {
+      type: Number,
+      min: 0,
+      max: 4,
+      default: 0,
+    },
     status: {
       type: String,
-      enum: ['pending', 'accepted', 'completed', 'cancelled'],
-      default: 'pending',
+      enum: ORDER_STATUSES,
+      default: 'order_received',
+    },
+    cancelledAt: {
+      type: Date,
+      default: null,
+    },
+    cancellationReason: {
+      type: String,
+      trim: true,
+      default: '',
     },
   },
   { timestamps: true }
 );
+
+orderSchema.index({ customerId: 1, createdAt: -1 });
+orderSchema.index({ vendorId: 1, createdAt: -1 });
 
 module.exports = mongoose.model('Order', orderSchema);

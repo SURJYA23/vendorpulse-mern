@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
+  KeyRound,
   Lock,
   Mail,
   ShoppingBag,
@@ -22,6 +23,7 @@ export default function RegisterPage() {
     email: '',
     password: '',
     role: 'customer',
+    inviteCode: '',
   });
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -41,6 +43,7 @@ export default function RegisterPage() {
         email: form.email.trim(),
         password: form.password,
         role: form.role,
+        inviteCode: form.inviteCode.trim(),
       });
       navigate(user.role === 'vendor' ? '/dashboard' : '/', { replace: true });
     } catch (err) {
@@ -207,10 +210,37 @@ export default function RegisterPage() {
                 </div>
               </div>
 
+              {form.role === 'vendor' && (
+                <div>
+                  <p className="mb-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+                    New shop owners can register directly in demo mode to create a store and manage
+                    inventory.
+                  </p>
+                  <label htmlFor="inviteCode" className="block text-sm font-medium text-slate-700">
+                    Invite Code{' '}
+                    <span className="text-xs font-normal text-slate-500">
+                      (optional in demo mode)
+                    </span>
+                  </label>
+                  <div className="relative mt-1.5">
+                    <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <input
+                      id="inviteCode"
+                      name="inviteCode"
+                      type="text"
+                      value={form.inviteCode}
+                      onChange={handleChange}
+                      placeholder="Only required when invite enforcement is enabled"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                    />
+                  </div>
+                </div>
+              )}
+
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:from-emerald-700 hover:to-teal-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? 'Creating account...' : 'Create account'}
                 {!submitting && <ArrowRight className="h-4 w-4" />}
